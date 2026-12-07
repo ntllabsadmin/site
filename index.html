@@ -768,6 +768,7 @@
               <div class="relative aspect-video w-full stage-fallback overflow-hidden cursor-pointer" data-screen="${videoIndex}">
                 <video
                   src="${ad.src}"
+                  poster="${ad.poster}"
                   muted
                   loop
                   playsinline
@@ -833,16 +834,16 @@
           `;
 
           // Silent hover preview
-          const previewVid = card.querySelector('video');
-          card.addEventListener('mouseenter', () => {
-            if (previewVid && previewVid.readyState >= 2) previewVid.play().catch(() => {});
-          });
-          card.addEventListener('mouseleave', () => {
-            if (previewVid) {
-              previewVid.pause();
-              previewVid.currentTime = 0;
-            }
-          });
+const previewVid = card.querySelector('video');
+card.addEventListener('mouseenter', () => {
+  if (previewVid) previewVid.play().catch(() => {});
+});
+card.addEventListener('mouseleave', () => {
+  if (previewVid) {
+    previewVid.pause();
+    previewVid.load(); // Resets back to the crisp poster thumbnail
+  }
+});
 
           // Screen film click handlers
           card.querySelectorAll('[data-screen]').forEach((el) => {
