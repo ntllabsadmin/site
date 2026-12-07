@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NTL Labs — Commercial Production &amp; AI Media Studio | ntllabs.in</title>
+  <meta name="description" content="NTL Labs is an AI-first commercial production house crafting cinema-grade brand films and advertising campaigns for international brands." />
+
+  <!-- Editorial Serif (EB Garamond) & Clean UI Sans (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"EB Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#111114',
+            ivory: '#F5F4F0',
+            muted: '#9C9A93',
+            jewel: {
+              DEFAULT: '#18A999',
+              light: '#2DD4BF',
+              dark: '#117A6F',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-charcoal: #111114;
+      --text-ivory: #F5F4F0;
+      --accent-jewel: #18A999;
+      --accent-light: #2DD4BF;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-editorial {
+      font-family: 'EB Garamond', Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* Whisper-thin bottom vignette keeping 85%+ of the hero video completely clear */
+    .cinema-vignette {
+      background:
+        linear-gradient(180deg, rgba(9, 9, 11, 0.42) 0%, rgba(9, 9, 11, 0.0) 22%, rgba(9, 9, 11, 0.0) 58%, rgba(9, 9, 11, 0.92) 100%),
+        linear-gradient(90deg, rgba(9, 9, 11, 0.55) 0%, rgba(9, 9, 11, 0.0) 55%);
+    }
+
+    @media (max-width: 768px) {
+      .cinema-vignette {
+        background:
+          linear-gradient(180deg, rgba(9, 9, 11, 0.48) 0%, rgba(9, 9, 11, 0.0) 24%, rgba(9, 9, 11, 0.25) 52%, rgba(9, 9, 11, 0.96) 100%);
+      }
+    }
+
+    /* Subtle warm obsidian fallback canvas when local .mp4 files are still uploading */
+    .stage-fallback {
+      background: radial-gradient(circle at 70% 35%, #132A28 0%, #0D1414 48%, #09090B 100%);
+    }
+
+    /* Refined Editorial Card Hover */
+    .campaign-card {
+      background-color: #111114;
+      border: 1px solid rgba(245, 244, 240, 0.09);
+      transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .campaign-card:hover {
+      border-color: rgba(45, 212, 191, 0.42);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body class="selection:bg-jewel/30 selection:text-ivory">
+
+  <!-- =====================================================================
+       MINIMAL TRANSPARENT-TO-DARK GLASS HEADER
+       ===================================================================== -->
+  <header
+    id="site-header"
+    class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-gradient-to-b from-obsidian/80 to-transparent"
+  >
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo (`logo.png` with graceful inline SVG emblem + wordmark fallback) -->
+      <a href="#top" class="flex items-center gap-3 focus:outline-none group">
+        <img
+          src="logo.png"
+          alt="NTL Labs"
+          class="h-8 sm:h-9 w-auto object-contain"
+          onerror="this.style.display='none'; document.getElementById('fallback-brand').classList.remove('hidden');"
+        />
+        <span id="fallback-brand" class="hidden inline-flex items-center gap-2.5">
+          <svg class="w-6 h-6 text-jewel-light shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="22" height="22" rx="4" />
+            <path d="M9 19V9l10 10V9" />
+          </svg>
+          <span class="font-editorial text-xl sm:text-2xl text-ivory tracking-tight group-hover:text-jewel-light transition-colors">
+            NTL LABS
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-jewel-light/90 border-l border-ivory/20 pl-2.5">
+            Media
+          </span>
+        </span>
+      </a>
+
+      <!-- Clean Navigation Links & Hairline Turquoise CTA -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-5 sm:gap-8 text-xs sm:text-sm font-normal tracking-wide text-ivory/80">
+        <a href="#work" class="hover:text-jewel-light transition-colors py-2">Selected Work</a>
+        <a href="#philosophy" class="hover:text-jewel-light transition-colors py-2">Philosophy</a>
+        <a href="#studio" class="hidden sm:inline-block hover:text-jewel-light transition-colors py-2">Studio</a>
+        <a
+          href="#contact"
+          class="px-4 py-2 rounded-full border border-jewel/50 hover:border-jewel-light text-jewel-light hover:bg-jewel/10 transition-colors text-xs sm:text-sm"
+        >
+          Inquire
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       SECTION 1: UNOBSTRUCTED 100VH CINEMA HERO (`ads/highlights.mp4`)
+       ===================================================================== -->
+  <section id="top" class="relative h-screen min-h-[620px] w-full overflow-hidden stage-fallback">
+    
+    <!-- Full-Bleed Edge-to-Edge Autoplay Video -->
+    <video
+      id="hero-video"
+      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    >
+      <source id="hero-video-source" src="ads/highlights.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Subtle Bottom Vignette (85%+ of frame remains completely unobstructed) -->
+    <div class="cinema-vignette absolute inset-0 pointer-events-none"></div>
+
+    <!-- Bottom Margin Overlay: Editorial Copy (Left) + Discreet Mute Icon (Right) -->
+    <div class="relative z-20 h-full max-w-7xl mx-auto px-6 sm:px-10 pb-10 sm:pb-14 flex items-end justify-between gap-6">
+      
+      <!-- Bottom-Left Editorial Copy & Two Understated Buttons -->
+      <div class="max-w-2xl">
+        <p id="hero-micro-label" class="text-[11px] font-medium uppercase tracking-[0.22em] text-jewel-light mb-3">
+          NTL LABS &bull; AI COMMERCIAL STUDIO
+        </p>
+
+        <h1 id="hero-headline" class="font-editorial text-4xl sm:text-5xl lg:text-[62px] font-normal text-ivory leading-[1.05]">
+          Cinema Beyond the Lens.
+        </h1>
+
+        <p id="hero-subtitle" class="mt-3 text-sm sm:text-base text-ivory/75 font-light max-w-xl leading-relaxed">
+          Directing impossible worlds, mythic scale, and hyper-real brand films.
+        </p>
+
+        <!-- Two Understated Buttons -->
+        <div class="mt-6 flex flex-wrap items-center gap-3.5">
+          <button
+            type="button"
+            id="hero-watch-btn"
+            class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-ivory text-obsidian hover:bg-jewel-light hover:text-obsidian text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>Watch Showreel with Sound</span>
+          </button>
+
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-obsidian/55 hover:bg-obsidian/85 text-ivory border border-ivory/25 hover:border-jewel-light/70 text-xs sm:text-sm font-normal backdrop-blur-md transition-colors"
+          >
+            <span>Start a Project</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Discreet Mute / Unmute Toggle Icon -->
+      <button
+        type="button"
+        id="hero-mute-btn"
+        aria-label="Toggle hero audio"
+        title="Toggle audio"
+        class="shrink-0 w-11 h-11 rounded-full bg-obsidian/55 hover:bg-obsidian/85 border border-ivory/20 hover:border-jewel-light/70 text-ivory/90 hover:text-jewel-light flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+      >
+        <!-- Muted Icon (Default) -->
+        <svg id="hero-icon-muted" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <!-- Unmuted Icon -->
+        <svg id="hero-icon-unmuted" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: SELECTED CAMPAIGNS (6-FILM SCREENING ARCHIVE: `ad1` - `ad6`)
+       ===================================================================== -->
+  <section id="work" class="py-24 sm:py-32 border-t border-ivory/[0.09]">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      
+      <!-- Quiet Editorial Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16">
+        <div>
+          <div class="flex items-center gap-3">
+            <p class="text-[11px] font-medium uppercase tracking-[0.22em] text-jewel-light">
+              Selected Campaigns
+            </p>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-muted border-l border-ivory/15 pl-3">
+              06 Films
+            </span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-5xl text-ivory font-normal mt-2.5 leading-tight">
+            Six commercial spots, <span class="italic text-ivory/80">directed without sets.</span>
+          </h2>
+        </div>
+
+        <p class="text-sm text-muted max-w-md font-light leading-relaxed">
+          Hover any frame for a silent motion preview. Select a spot to screen in full theater audio, or load it onto the main stage.
+        </p>
+      </div>
+
+      <!-- 6-Ad Editorial 16:9 Gallery Grid -->
+      <div id="campaigns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+        <!-- Populated dynamically from VIDEOS configuration array -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: OUR PHILOSOPHY — EDITORIAL MANIFESTO
+       ===================================================================== -->
+  <section id="philosophy" class="py-24 sm:py-32 border-t border-ivory/[0.09] bg-charcoal/40">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10">
+      
+      <!-- Delicate Jewel-Turquoise Hairline Eyebrow -->
+      <div class="flex items-center gap-4 mb-8">
+        <span class="h-px w-10 bg-jewel-light/70"></span>
+        <p class="text-[11px] font-medium uppercase tracking-[0.24em] text-jewel-light">
+          Our Philosophy &mdash; Beyond the Boundary of Reality
+        </p>
+      </div>
+
+      <!-- Expressive EB Garamond Thesis -->
+      <h2 class="font-editorial text-3xl sm:text-5xl lg:text-[52px] text-ivory font-normal leading-[1.13]">
+        Why settle for replicating an ordinary human-interaction commercial when artificial intelligence gives your brand reach into <span class="italic text-jewel-light">frontiers a physical camera could never capture?</span>
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-8 space-y-5 text-base sm:text-lg text-ivory/80 font-editorial leading-relaxed">
+          <p>
+            Traditional production is bound by gravity, permits, weather, and physical sets. With generative cinema in our hands, the perimeter disappears. Prehistoric titans striding through London mist, mythic dragons, zero-gravity architecture, supernatural transformations, and hyper-real worlds—anything the mind can conceive, we can direct, light, and render into cinema that commands immediate attention.
+          </p>
+          <p class="text-ivory/65 text-sm sm:text-base font-sans font-light leading-relaxed">
+            We do not treat AI as a shortcut for ordinary stock footage. We treat it as an unbounded soundstage—combining bold creative direction with frame-accurate finishing so ambitious brands stand apart in crowded feeds.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 md:border-l md:border-ivory/[0.09] md:pl-8 pt-2">
+          <p class="font-editorial italic text-xl sm:text-2xl text-ivory/90 leading-snug">
+            &ldquo;If it can be imagined, we can frame it, light it, and bring it to screen.&rdquo;
+          </p>
+          <p class="mt-3 text-[11px] uppercase tracking-[0.2em] text-jewel-light">
+            NTL Labs Creative Direction
+          </p>
+        </div>
+      </div>
+
+      <!-- Three Understated Editorial Pillars (Zero Sci-Fi Icons) -->
+      <div class="mt-16 pt-10 border-t border-ivory/[0.09] grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-jewel-light">
+            01 / Unfilmable Worlds
+          </p>
+          <h3 class="font-editorial text-2xl text-ivory mt-2">
+            Mythic &amp; Surreal Scale
+          </h3>
+          <p class="mt-2 text-xs sm:text-sm text-muted font-light leading-relaxed">
+            Prehistoric creatures, fantastical realms, hyper-real product universes, and impossible camera choreography rendered with tactile realism.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-jewel-light">
+            02 / Feature-Grade Direction
+          </p>
+          <h3 class="font-editorial text-2xl text-ivory mt-2">
+            Taste Over Automation
+          </h3>
+          <p class="mt-2 text-xs sm:text-sm text-muted font-light leading-relaxed">
+            Every frame is art-directed, color-graded, and paired with bespoke sound design and foley so the final master feels like cinema, never a raw prompt.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-jewel-light">
+            03 / Commercial Velocity
+          </p>
+          <h3 class="font-editorial text-2xl text-ivory mt-2">
+            Days, Not Months
+          </h3>
+          <p class="mt-2 text-xs sm:text-sm text-muted font-light leading-relaxed">
+            From initial treatment to 16:9 broadcast and 9:16 social deliverables in rapid cycles—built for London agencies and global brand launches.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: ABOUT THE STUDIO & LONDON CLIENT CONTACT
+       ===================================================================== -->
+  <section id="studio" class="py-24 sm:py-32 border-t border-ivory/[0.09]">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+        
+        <!-- Left Column: The Studio -->
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-[11px] font-medium uppercase tracking-[0.22em] text-jewel-light">
+            The Studio
+          </p>
+
+          <h2 class="font-editorial text-3xl sm:text-5xl text-ivory font-normal leading-[1.12]">
+            Where generative craft meets commercial rigor.
+          </h2>
+
+          <div class="space-y-4 text-sm sm:text-base text-ivory/75 font-light leading-relaxed pt-2">
+            <p>
+              NTL Labs Media is the flagship commercial production wing of NTL Labs—uniting bespoke generative AI pipelines with human directorial taste, editorial pacing, sound design, and cinema color grading.
+            </p>
+            <p>
+              Working closely with creative directors, founders, and brand teams across London and international markets, we turn ambitious concepts into broadcast-ready commercials and multi-format social campaigns without physical set overhead.
+            </p>
+          </div>
+
+          <!-- Quiet Studio Metrics -->
+          <div class="pt-6 border-t border-ivory/[0.09] grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div>
+              <p class="font-editorial text-2xl text-ivory">48&ndash;72 Hours</p>
+              <p class="text-xs text-muted mt-1">Initial concept &amp; visual treatment</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl text-ivory">16:9 &amp; 9:16</p>
+              <p class="text-xs text-muted mt-1">Mastered for cinema, web &amp; social</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl text-ivory">GMT / BST</p>
+              <p class="text-xs text-muted mt-1">London &amp; global client alignment</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Commission a Film / London & Global -->
+        <div id="contact" class="lg:col-span-6">
+          <div class="p-7 sm:p-10 rounded-2xl bg-charcoal border border-ivory/[0.09]">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-ivory/[0.09]">
+              <div>
+                <p class="text-[11px] font-medium uppercase tracking-[0.22em] text-jewel-light">
+                  Commission a Film &bull; Global
+                </p>
+                <a
+                  href="mailto:Founder@ntllabs.in"
+                  class="font-editorial text-2xl sm:text-3xl text-ivory hover:text-jewel-light transition-colors inline-block mt-1"
+                >
+                  Founder@ntllabs.in
+                </a>
+                <p class="text-xs text-muted mt-1">
+                  Available for London briefings, agency partnerships &amp; GMT/BST calls.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                id="copy-email-btn"
+                class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full border border-jewel/40 hover:border-jewel-light text-xs text-jewel-light hover:bg-jewel/10 transition-colors cursor-pointer shrink-0"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copy-email-text">Copy Email</span>
+              </button>
+            </div>
+
+            <!-- Minimal 3-Field Inquiry Form -->
+            <form id="brief-form" class="mt-7 space-y-5" novalidate>
+              <div>
+                <label for="input-name" class="block text-xs text-ivory/75 mb-2">
+                  Name &amp; Brand / Agency
+                </label>
+                <input
+                  id="input-name"
+                  type="text"
+                  required
+                  placeholder="e.g. Claire Vance — Studio Mercer, London"
+                  class="w-full px-4 py-3 rounded-lg bg-obsidian border border-ivory/15 text-sm text-ivory placeholder-muted/50 focus:outline-none focus:border-jewel-light transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="input-email" class="block text-xs text-ivory/75 mb-2">
+                  Work Email
+                </label>
+                <input
+                  id="input-email"
+                  type="email"
+                  required
+                  placeholder="claire@brand.co.uk"
+                  class="w-full px-4 py-3 rounded-lg bg-obsidian border border-ivory/15 text-sm text-ivory placeholder-muted/50 focus:outline-none focus:border-jewel-light transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="input-brief" class="block text-xs text-ivory/75 mb-2">
+                  Project Brief
+                </label>
+                <textarea
+                  id="input-brief"
+                  rows="3"
+                  required
+                  placeholder="Describe the world you want to create, deliverables, or target launch window..."
+                  class="w-full px-4 py-3 rounded-lg bg-obsidian border border-ivory/15 text-sm text-ivory placeholder-muted/50 focus:outline-none focus:border-jewel-light transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Inline Status Message -->
+              <div
+                id="form-status"
+                role="status"
+                aria-live="polite"
+                class="hidden text-xs py-3 px-4 rounded-lg border"
+              ></div>
+
+              <div class="pt-1 flex items-center justify-between gap-4">
+                <span class="text-xs text-muted">
+                  Producer response within 24 hours.
+                </span>
+                <button
+                  type="submit"
+                  class="px-6 py-3 rounded-full bg-jewel hover:bg-jewel-light text-obsidian font-medium text-xs sm:text-sm transition-colors cursor-pointer"
+                >
+                  Send Brief
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       QUIET EDITORIAL FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-ivory/[0.09] py-8 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div class="flex items-center gap-3">
+        <span class="font-editorial text-base text-ivory/90">NTL Labs</span>
+        <span class="text-ivory/20">&bull;</span>
+        <span>London &bull; Global Delivery</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="mailto:Founder@ntllabs.in" class="hover:text-jewel-light transition-colors">hello@ntllabs.in</a>
+        <span>&copy; <span id="year-now">2026</span> NTL Labs (ntllabs.in)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FULL-SCREEN SCREENING THEATER MODAL (SOUND, SCRUBBER, PREV / NEXT)
+       ===================================================================== -->
+  <div
+    id="theater-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
+  >
+    <div class="w-full max-w-5xl rounded-xl overflow-hidden bg-charcoal border border-ivory/15 shadow-2xl">
+      
+      <!-- Top Bar -->
+      <div class="px-5 py-3.5 border-b border-ivory/[0.09] flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <p id="modal-meta" class="text-[11px] uppercase tracking-[0.2em] text-jewel-light">
+            SHOWREEL &bull; 0:45
+          </p>
+          <h3 id="modal-title" class="font-editorial text-xl sm:text-2xl text-ivory truncate">
+            Studio Highlights
+          </h3>
+        </div>
+
+        <button
+          type="button"
+          id="modal-close-btn"
+          aria-label="Close screening modal"
+          class="w-9 h-9 rounded-full border border-ivory/15 hover:border-jewel-light text-ivory/80 hover:text-jewel-light flex items-center justify-center transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Native Video Player with Scrubber & Audio Controls -->
+      <div class="relative aspect-video bg-black">
+        <video
+          id="modal-video"
+          class="w-full h-full object-contain"
+          controls
+          playsinline
+        >
+          <source id="modal-video-source" src="ads/highlights.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <!-- Film Notes Strip -->
+      <div class="px-5 py-3 bg-obsidian/50 border-t border-ivory/[0.09]">
+        <p id="modal-notes" class="text-xs sm:text-sm text-ivory/75 font-light">
+          Directing impossible worlds, mythic scale, and hyper-real brand films.
+        </p>
+      </div>
+
+      <!-- Bottom Prev / Next Screening Navigation -->
+      <div class="px-5 py-3.5 border-t border-ivory/[0.09] flex items-center justify-between gap-4 text-xs">
+        <button
+          type="button"
+          id="modal-prev-btn"
+          class="inline-flex items-center gap-2 text-ivory/80 hover:text-jewel-light transition-colors py-1 cursor-pointer"
+        >
+          <span>&larr;</span>
+          <span>Previous Film</span>
+        </button>
+
+        <span id="modal-counter" class="text-muted">
+          01 / 08
+        </span>
+
+        <button
+          type="button"
+          id="modal-next-btn"
+          class="inline-flex items-center gap-2 text-ivory/80 hover:text-jewel-light transition-colors py-1 cursor-pointer"
+        >
+          <span>Next Film</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIDEOS CONFIGURATION ARRAY & INTERACTIVE SHOWCASE SCRIPT
+       ===================================================================== -->
+  <script>
+    /**
+     * EDIT ALL 8 VIDEOS HERE (`highlights.mp4` + `ad1.mp4` through `ad7.mp4`)
+     * Drop your compressed .mp4 files inside `/ads/` and customize titles below.
+     */
+    const VIDEOS = [
+      {
+        id: 'highlights',
+        src: './highlights.mp4',
+        title: 'Cinema Beyond the Lens.',
+        subtitle: 'Directing impossible worlds, mythic scale, and hyper-real brand films.',
+        category: 'Studio Showreel',
+        duration: '0:45'
+      },
+      {
+        id: 'ad1',
+        src: 'https://res.cloudinary.com/s2suilvz/video/upload/v1796666780/ad1.mp4',
+        title: 'Coca-Cola — Crown of Frost & Fire',
+        subtitle: 'A sweeping medieval-fantasy spectacle scored with orchestral grandeur—demonstrating how iconic beverage storytelling scales into mythic worlds impossible to film on location.',
+        category: 'Epic Fantasy Commercial',
+        duration: '1:14'
+      },
+      {
+        id: 'ad2',
+        src: 'https://res.cloudinary.com/s2suilvz/video/upload/v1796666732/ad2.mp4',
+        title: 'Heinz — Across Every Universe',
+        subtitle: 'A seamless walk from the table to the refrigerator that morphs across live-action human, canine, and stylized animated dimensions—bound together by a single unmistakable bottle.',
+        category: 'Multiverse Match-Cut Spot',
+        duration: '0:16'
+      },
+      {
+        id: 'ad3',
+        src: 'https://res.cloudinary.com/s2suilvz/video/upload/v1796666750/ad3.mp4',
+        title: 'Dior — Mirage & Oud',
+        subtitle: 'An opulent, Arabian-inspired visual study of golden dunes, architectural light, and liquid couture—crafted with editorial restraint for luxury fragrance and fashion houses.',
+        category: 'Luxury Fragrance & Heritage',
+        duration: '0:30'
+      },
+      {
+        id: 'ad4',
+        src: 'https://res.cloudinary.com/s2suilvz/video/upload/v1796666769/ad4.mp4',
+        title: 'Porter — Motion Without Friction',
+        subtitle: 'High-velocity urban choreography turning everyday city transport into a sleek, hyper-real visual narrative built for modern consumer logistics.',
+        category: 'Dynamic Logistics Film',
+        duration: '0:40'
+      },
+      {
+        id: 'ad5',
+        src: 'https://res.cloudinary.com/s2suilvz/video/upload/v1796666759/ad5.mp4',
+        title: 'Dhami Namkeen — Flavours of the Himalayas',
+        subtitle: 'Rooted in high-altitude mountain heritage—blending crisp Himalayan landscapes with rich macro food cinematography to elevate regional Indian snacks onto a global stage.',
+        category: 'Origin & Artisanal Food',
+        duration: '0:20'
+      },
+      {
+        id: 'ad6',
+        src: 'https://res.cloudinary.com/s2suilvz/video/upload/v1796666743/ad6.mp4',
+        title: 'Comet — Citrus Kinetic',
+        subtitle: 'A vibrant, tactile sneaker study built around bursting citrus textures, hyper-real water droplets, and bold colour contrast designed to stop thumbs on social feeds.',
+        category: 'Surreal Product & Footwear',
+        duration: '0:35'
+      },
+     ];
+
+    (function initShowcase() {
+      const yearEl = document.getElementById('year-now');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const header = document.getElementById('site-header');
+      const heroVideo = document.getElementById('hero-video');
+      const heroSource = document.getElementById('hero-video-source');
+      const heroMicroLabel = document.getElementById('hero-micro-label');
+      const heroHeadline = document.getElementById('hero-headline');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const heroWatchBtn = document.getElementById('hero-watch-btn');
+      const heroMuteBtn = document.getElementById('hero-mute-btn');
+      const iconMuted = document.getElementById('hero-icon-muted');
+      const iconUnmuted = document.getElementById('hero-icon-unmuted');
+
+      const campaignsGrid = document.getElementById('campaigns-grid');
+
+      const modal = document.getElementById('theater-modal');
+      const modalVideo = document.getElementById('modal-video');
+      const modalSource = document.getElementById('modal-video-source');
+      const modalMeta = document.getElementById('modal-meta');
+      const modalTitle = document.getElementById('modal-title');
+      const modalNotes = document.getElementById('modal-notes');
+      const modalCounter = document.getElementById('modal-counter');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalPrevBtn = document.getElementById('modal-prev-btn');
+      const modalNextBtn = document.getElementById('modal-next-btn');
+
+      let currentHeroIndex = 0;
+      let currentModalIndex = 0;
+
+      // Subtle header background transition on scroll
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          header.classList.add('bg-obsidian/85', 'backdrop-blur-md', 'border-b', 'border-ivory/[0.09]');
+          header.classList.remove('bg-gradient-to-b', 'from-obsidian/80', 'to-transparent');
+        } else {
+          header.classList.remove('bg-obsidian/85', 'backdrop-blur-md', 'border-b', 'border-ivory/[0.09]');
+          header.classList.add('bg-gradient-to-b', 'from-obsidian/80', 'to-transparent');
+        }
+      }, { passive: true });
+
+      // Gracefully hide broken video frame if .mp4 hasn't been uploaded yet
+      heroVideo.addEventListener('error', () => heroVideo.classList.add('opacity-0'));
+      heroSource.addEventListener('error', () => heroVideo.classList.add('opacity-0'));
+      heroVideo.addEventListener('loadeddata', () => heroVideo.classList.remove('opacity-0'));
+
+      // Swap any ad onto the Main Hero Stage
+      function setHeroStage(index) {
+        currentHeroIndex = index;
+        const item = VIDEOS[index];
+
+        heroMicroLabel.textContent = index === 0
+          ? 'NTL LABS • AI COMMERCIAL STUDIO'
+          : `NOW ON STAGE • ${item.category.toUpperCase()}`;
+        heroHeadline.textContent = item.title;
+        heroSubtitle.textContent = item.subtitle;
+
+        heroSource.src = item.src;
+        heroVideo.load();
+        heroVideo.play().catch(() => {});
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Open Screening Theater Modal with Audio & Scrubber
+      function openTheater(index) {
+        currentModalIndex = index;
+        const item = VIDEOS[index];
+
+        heroVideo.pause();
+        modalMeta.textContent = `${item.category} • ${item.duration}`;
+        modalTitle.textContent = item.title;
+        if (modalNotes) modalNotes.textContent = item.subtitle;
+        modalCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(VIDEOS.length).padStart(2, '0')}`;
+
+        modalSource.src = item.src;
+        modalVideo.load();
+        modalVideo.muted = false;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        modalVideo.play().catch(() => {});
+      }
+
+      function closeTheater() {
+        modalVideo.pause();
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        heroVideo.play().catch(() => {});
+      }
+
+      // Render the 7-Ad Editorial Archive (`ad1.mp4` - `ad7.mp4`)
+      function renderArchive() {
+        campaignsGrid.innerHTML = '';
+
+        VIDEOS.slice(1).forEach((ad, idx) => {
+          const videoIndex = idx + 1;
+          const card = document.createElement('article');
+          card.className = 'campaign-card rounded-xl overflow-hidden flex flex-col justify-between group';
+
+          card.innerHTML = `
+            <div>
+              <!-- 16:9 Video Frame -->
+              <div class="relative aspect-video w-full stage-fallback overflow-hidden cursor-pointer" data-screen="${videoIndex}">
+                <video
+                  src="${ad.src}"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-500"
+                  onerror="this.style.display='none'"
+                ></video>
+
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+
+                <!-- Duration Pill -->
+                <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-obsidian/75 text-[11px] text-ivory/85 backdrop-blur-sm">
+                  ${ad.duration}
+                </span>
+
+                <!-- Center Play Icon -->
+                <div class="absolute inset-0 flex items-center justify-center opacity-85 group-hover:opacity-100 transition-opacity">
+                  <div class="w-11 h-11 rounded-full bg-obsidian/65 group-hover:bg-ivory text-ivory group-hover:text-obsidian border border-ivory/25 flex items-center justify-center backdrop-blur-sm transition-colors">
+                    <svg class="w-3.5 h-3.5 fill-current ml-0.5" viewBox="0 0 24 24">
+                      <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Editorial Caption -->
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] text-jewel-light">
+                  <span>0${videoIndex} &mdash; ${ad.category}</span>
+                </div>
+
+                <h3
+                  class="font-editorial text-2xl text-ivory mt-1.5 group-hover:text-jewel-light transition-colors cursor-pointer"
+                  data-screen="${videoIndex}"
+                >
+                  ${ad.title}
+                </h3>
+
+                <p class="mt-2 text-xs sm:text-sm text-muted font-light leading-relaxed">
+                  ${ad.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-5 sm:px-6 py-3.5 border-t border-ivory/10 flex items-center justify-between text-xs">
+              <button
+                type="button"
+                data-screen="${videoIndex}"
+                class="text-ivory/85 hover:text-jewel-light transition-colors cursor-pointer"
+              >
+                Screen Film
+              </button>
+
+              <button
+                type="button"
+                data-hero="${videoIndex}"
+                class="text-muted hover:text-jewel-light transition-colors cursor-pointer"
+              >
+                Play in Hero
+              </button>
+            </div>
+          `;
+
+          // Silent hover preview
+          const previewVid = card.querySelector('video');
+          card.addEventListener('mouseenter', () => {
+            if (previewVid && previewVid.readyState >= 2) previewVid.play().catch(() => {});
+          });
+          card.addEventListener('mouseleave', () => {
+            if (previewVid) {
+              previewVid.pause();
+              previewVid.currentTime = 0;
+            }
+          });
+
+          // Screen film click handlers
+          card.querySelectorAll('[data-screen]').forEach((el) => {
+            el.addEventListener('click', () => openTheater(videoIndex));
+          });
+
+          // Play in Hero button
+          const heroSwapBtn = card.querySelector('[data-hero]');
+          heroSwapBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setHeroStage(videoIndex);
+          });
+
+          campaignsGrid.appendChild(card);
+        });
+      }
+
+      // Hero Watch With Sound button
+      heroWatchBtn.addEventListener('click', () => openTheater(currentHeroIndex));
+
+      // Hero Mute / Unmute toggle
+      heroMuteBtn.addEventListener('click', () => {
+        heroVideo.muted = !heroVideo.muted;
+        if (heroVideo.muted) {
+          iconMuted.classList.remove('hidden');
+          iconUnmuted.classList.add('hidden');
+        } else {
+          iconMuted.classList.add('hidden');
+          iconUnmuted.classList.remove('hidden');
+          heroVideo.play().catch(() => {});
+        }
+      });
+
+      // Modal Navigation & Close Controls
+      modalCloseBtn.addEventListener('click', closeTheater);
+      modalPrevBtn.addEventListener('click', () => {
+        const prev = (currentModalIndex - 1 + VIDEOS.length) % VIDEOS.length;
+        openTheater(prev);
+      });
+      modalNextBtn.addEventListener('click', () => {
+        const next = (currentModalIndex + 1) % VIDEOS.length;
+        openTheater(next);
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeTheater();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeTheater();
+        if (e.key === 'ArrowLeft') modalPrevBtn.click();
+        if (e.key === 'ArrowRight') modalNextBtn.click();
+      });
+
+      // One-Click Copy Email (`info@ntllabs.in`)
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyText = document.getElementById('copy-email-text');
+      copyBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = 'info@ntllabs.in';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          copyText.textContent = 'Copied';
+          setTimeout(() => { copyText.textContent = 'Copy Email'; }, 2200);
+        } catch (err) {
+          copyText.textContent = 'info@ntllabs.in';
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // Minimal 3-Field Inquiry Form Submission
+      const briefForm = document.getElementById('brief-form');
+      const formStatus = document.getElementById('form-status');
+
+      briefForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('input-name').value.trim();
+        const email = document.getElementById('input-email').value.trim();
+        const brief = document.getElementById('input-brief').value.trim();
+
+        formStatus.classList.remove('hidden', 'border-jewel/40', 'text-jewel-light', 'bg-jewel/10', 'border-red-400/40', 'text-red-300', 'bg-red-500/10');
+
+        if (!name || !email || !brief) {
+          formStatus.textContent = 'Please fill in your name, work email, and a short project brief.';
+          formStatus.classList.add('border-red-400/40', 'text-red-300', 'bg-red-500/10');
+          return;
+        }
+
+        const subject = encodeURIComponent(`NTL Labs Inquiry — ${name}`);
+        const body = encodeURIComponent(`Name & Brand: ${name}\nWork Email: ${email}\n\nProject Brief:\n${brief}`);
+
+        formStatus.textContent = 'Opening your email client with your prepared brief for info@ntllabs.in...';
+        formStatus.classList.add('border-jewel/40', 'text-jewel-light', 'bg-jewel/10');
+
+        window.location.href = `mailto:info@ntllabs.in?subject=${subject}&body=${body}`;
+      });
+
+      renderArchive();
+    })();
+  </script>
+</body>
+</html>
